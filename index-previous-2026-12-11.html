@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crossroads Art Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night: #15110E;
+      --night-soft: #1E1813;
+      --paper: #F6F0E4;
+      --paper-dim: #E9E1D0;
+      --gold: #D9A441;
+      --gold-soft: #E8C078;
+      --rose: #C97B5A;
+      --text: #EFE7D8;
+      --hairline: rgba(239, 231, 216, 0.14);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--night);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--gold); color: var(--night); }
+
+    img { display: block; }
+
+    /* ---------- NAV ---------- */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 48px;
+      background: linear-gradient(to bottom, rgba(21,17,14,0.92), rgba(21,17,14,0));
+      backdrop-filter: blur(2px);
+    }
+
+    .nav-logo {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 20px;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--text);
+      opacity: 0.85;
+      transition: opacity 0.25s, color 0.25s;
+    }
+
+    .nav-links a:hover { opacity: 1; color: var(--gold-soft); }
+
+    .nav-donate {
+      border: 1px solid var(--gold);
+      color: var(--gold-soft) !important;
+      padding: 10px 22px;
+      border-radius: 999px;
+      opacity: 1 !important;
+      transition: background 0.25s, color 0.25s !important;
+    }
+
+    .nav-donate:hover {
+      background: var(--gold);
+      color: var(--night) !important;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--night);
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      filter: saturate(1.08) contrast(1.03) brightness(0.84);
+      transform: scale(1.04);
+      animation: heroDrift 20s ease-out both;
+    }
+
+    @keyframes heroDrift {
+      from { transform: scale(1.1); }
+      to { transform: scale(1.04); }
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to top, var(--night) 3%, rgba(21,17,14,0.9) 24%, rgba(21,17,14,0.5) 54%, rgba(21,17,14,0.26) 80%, rgba(21,17,14,0.5) 100%),
+        linear-gradient(to right, rgba(21,17,14,0.72) 0%, rgba(21,17,14,0.18) 52%, rgba(21,17,14,0) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 48px 96px;
+      max-width: 1200px;
+      text-shadow: 0 1px 28px rgba(21, 17, 14, 0.7);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .hero-kicker::before {
+      content: '';
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 300;
+      font-size: clamp(56px, 9vw, 132px);
+      line-height: 1.02;
+      letter-spacing: -0.015em;
+      color: var(--paper);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold-soft);
+    }
+
+    .hero-desc {
+      margin-top: 32px;
+      max-width: 560px;
+      font-size: 19px;
+      line-height: 1.7;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .hero-fade { opacity: 0; transform: translateY(28px); animation: rise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .hero-fade:nth-child(1) { animation-delay: 0.15s; }
+    .hero-fade:nth-child(2) { animation-delay: 0.3s; }
+    .hero-fade:nth-child(3) { animation-delay: 0.5s; }
+
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- THE WORK ---------- */
+    .work-section { background: var(--night-soft); }
+
+    .work-head {
+      max-width: 660px;
+      margin-bottom: 56px;
+    }
+
+    .work-head p:last-child { margin-top: 20px; color: rgba(239,231,216,0.72); }
+
+    .work-grid {
+      column-count: 4;
+      column-gap: 18px;
+    }
+
+    .work-piece {
+      break-inside: avoid;
+      margin-bottom: 18px;
+      border-radius: 3px;
+      overflow: hidden;
+      background: var(--paper);
+      cursor: zoom-in;
+      position: relative;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.5), 0 14px 34px rgba(0,0,0,0.3);
+      transition: transform 0.5s cubic-bezier(0.22,1,0.36,1), box-shadow 0.5s ease;
+    }
+
+    .work-piece:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.5), 0 22px 48px rgba(0,0,0,0.42);
+    }
+
+    .work-piece img { width: 100%; height: auto; }
+
+    .work-piece figcaption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 30px 14px 12px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--paper);
+      background: linear-gradient(to top, rgba(21,17,14,0.88), rgba(21,17,14,0));
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .work-piece:hover figcaption { opacity: 1; }
+
+    .work-note {
+      margin-top: 40px;
+      font-size: 14px;
+      color: rgba(239,231,216,0.5);
+      max-width: 640px;
+    }
+
+    /* lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      background: rgba(13,10,8,0.95);
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: min(1100px, 100%);
+      max-height: 100%;
+      object-fit: contain;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+      animation: lbIn 0.3s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    @keyframes lbIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+
+    .lightbox-cap {
+      position: absolute;
+      bottom: 18px; left: 0; right: 0;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(239,231,216,0.62);
+    }
+
+    /* ---------- SHARED ---------- */
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+
+    section { padding: 120px 0; }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 300;
+      font-size: clamp(38px, 4.5vw, 64px);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--paper);
+      margin-bottom: 32px;
+    }
+
+    h2 em { font-style: italic; font-weight: 400; color: var(--gold-soft); }
+
+    /* scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* ---------- ABOUT ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 88px;
+      align-items: start;
+    }
+
+    .about-copy p {
+      margin-bottom: 22px;
+      color: var(--text);
+      opacity: 0.92;
+    }
+
+    .about-copy p:first-of-type {
+      font-family: 'Fraunces', serif;
+      font-size: 23px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--paper);
+      opacity: 1;
+    }
+
+    .about-aside { position: sticky; top: 110px; }
+
+    .about-photo {
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    }
+
+    .about-photo img { width: 100%; height: auto; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--hairline);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      margin-top: 96px;
+    }
+
+    .stat {
+      background: var(--night);
+      padding: 44px 32px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Fraunces', serif;
+      font-weight: 300;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--gold-soft);
+    }
+
+    .stat-label {
+      margin-top: 14px;
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text);
+      opacity: 0.6;
+    }
+
+    /* ---------- QUOTE ---------- */
+    .quote-section {
+      padding: 140px 0;
+      text-align: center;
+      position: relative;
+    }
+
+    .quote-section blockquote {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(34px, 5vw, 60px);
+      line-height: 1.25;
+      color: var(--paper);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .quote-section blockquote::before { content: '\201C'; color: var(--gold); }
+    .quote-section blockquote::after { content: '\201D'; color: var(--gold); }
+
+    .quote-section cite {
+      display: block;
+      margin-top: 36px;
+      font-family: 'Inter', sans-serif;
+      font-style: normal;
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--text);
+      opacity: 0.55;
+    }
+
+    /* ---------- GALLERY ---------- */
+    .gallery {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      grid-template-rows: 320px 320px 420px;
+      gap: 20px;
+    }
+
+    .gallery-item {
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+    }
+
+    .gallery-item:first-child { grid-row: auto; }
+
+    .gallery-item.gallery-wide { grid-column: 1 / -1; }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.95);
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gallery-item:hover img { transform: scale(1.04); }
+
+    /* ---------- COMIC ---------- */
+    .comic-section {
+      background:
+        radial-gradient(ellipse 70% 60% at 70% 40%, rgba(217,164,65,0.10), transparent 70%),
+        var(--night-soft);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .comic-grid {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 88px;
+      align-items: center;
+    }
+
+    .comic-cover {
+      border-radius: 6px;
+      overflow: hidden;
+      transform: rotate(-2deg);
+      box-shadow:
+        0 40px 100px rgba(0,0,0,0.6),
+        0 0 0 1px rgba(239,231,216,0.08);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .comic-cover:hover { transform: rotate(0deg) translateY(-6px); }
+
+    .comic-cover img { width: 100%; height: auto; }
+
+    .comic-copy p { margin-bottom: 22px; opacity: 0.92; }
+
+    .comic-note {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 14px 24px;
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--gold-soft);
+    }
+
+    .comic-read { margin-top: 32px; }
+    .comic-read .donate-btn {
+      padding: 16px 44px;
+      font-size: 17px;
+      box-shadow: 0 9px 34px rgba(217,164,65,0.27);
+    }
+    .comic-read .donate-btn:hover { box-shadow: 0 14px 42px rgba(217,164,65,0.37); }
+
+    /* ---------- PRESS ---------- */
+    .press-list { border-top: 1px solid var(--hairline); }
+
+    .press-row {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      padding: 44px 8px;
+      border-bottom: 1px solid var(--hairline);
+      text-decoration: none;
+      color: var(--text);
+      transition: padding-left 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s;
+    }
+
+    .press-row:hover {
+      padding-left: 28px;
+      background: rgba(239,231,216,0.03);
+    }
+
+    .press-logo-frame {
+      flex-shrink: 0;
+      width: 170px;
+      height: 96px;
+      background: var(--paper);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .press-logo-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .press-row-text { flex: 1; }
+
+    .press-pub {
+      font-size: 11.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .press-headline {
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+      font-size: 27px;
+      line-height: 1.3;
+      color: var(--paper);
+    }
+
+    .press-arrow {
+      font-family: 'Fraunces', serif;
+      font-size: 28px;
+      color: var(--gold-soft);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .press-row:hover .press-arrow { transform: translateX(8px); }
+
+    /* ---------- SUPPORT ---------- */
+    .support-section {
+      text-align: center;
+      background:
+        radial-gradient(ellipse 60% 80% at 50% 110%, rgba(217,164,65,0.13), transparent 70%),
+        var(--night);
+    }
+
+    .support-section h2 { margin-bottom: 24px; }
+
+    .support-copy {
+      max-width: 640px;
+      margin: 0 auto 48px;
+      opacity: 0.92;
+    }
+
+    .support-copy p { margin-bottom: 18px; }
+
+    .donate-btn {
+      display: inline-block;
+      padding: 20px 56px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--night);
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: 22px;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      box-shadow: 0 12px 50px rgba(217,164,65,0.3);
+      transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+
+    .donate-btn:hover {
+      background: var(--gold-soft);
+      transform: translateY(-3px);
+      box-shadow: 0 18px 60px rgba(217,164,65,0.4);
+    }
+
+    .donate-note {
+      margin-top: 24px;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      opacity: 0.65;
+    }
+
+    .donate-note a { color: var(--gold-soft); text-decoration: none; }
+    .donate-note a:hover { text-decoration: underline; }
+
+    /* ---------- PARTNERS ---------- */
+    .partners-section {
+      background: var(--paper);
+      color: var(--night);
+    }
+
+    .partners-section .eyebrow { color: var(--rose); }
+
+    .partners-section h2 { color: var(--night); }
+
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      justify-items: center;
+      gap: 40px 36px;
+      margin-top: 44px;
+    }
+
+    /* every logo gets an identical box and fills as much of it as its shape allows,
+       so wide wordmarks and square badges read at the same weight */
+    .partners-grid > a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 84px;
+      padding: 0 6px;
+    }
+
+    .partner-logo {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      opacity: 0.8;
+      filter: grayscale(0.25);
+      transition: opacity 0.3s, filter 0.3s, transform 0.3s;
+    }
+
+    /* optical corrections: round badges read small, long thin wordmarks read faint */
+    .logo-badge { max-height: 88%; }
+    .logo-wordmark { max-height: 62%; }
+    /* logos that ship with a solid block background read heavier than open wordmarks */
+    .logo-boxed { max-height: 76%; }
+    .partner-logo-wide { max-height: 80%; }
+
+    a:hover > .partner-logo {
+      opacity: 1;
+      filter: grayscale(0);
+      transform: translateY(-3px);
+    }
+
+    .partner-logo-invert { filter: invert(1) grayscale(0.25); }
+
+    a:hover > .partner-logo-invert { filter: invert(1) grayscale(0); }
+
+    @media (max-width: 1040px) {
+      .partners-grid { grid-template-columns: repeat(3, 1fr); gap: 34px 28px; }
+      .partners-grid > a { height: 72px; }
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      border-top: 1px solid var(--hairline);
+      padding: 88px 0 56px;
+      text-align: center;
+    }
+
+    .footer-name {
+      font-family: 'Fraunces', serif;
+      font-weight: 300;
+      font-size: 40px;
+      color: var(--paper);
+    }
+
+    .footer-name em { font-style: italic; color: var(--gold-soft); }
+
+    .footer-info {
+      margin-top: 28px;
+      font-size: 13px;
+      line-height: 2.1;
+      letter-spacing: 0.04em;
+      opacity: 0.6;
+    }
+
+    .footer-info a { color: var(--gold-soft); text-decoration: none; }
+    .footer-info a:hover { text-decoration: underline; }
+
+    .footer-rule {
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      margin: 28px auto 0;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 860px) {
+      nav { padding: 18px 22px; }
+      .nav-links { gap: 20px; }
+      .nav-links li:not(:last-child) { display: none; }
+
+      .wrap { padding: 0 22px; }
+      section { padding: 80px 0; }
+
+      .hero-content { padding: 0 22px 72px; }
+      .hero-desc { font-size: 17px; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-aside { position: static; }
+
+      .stats { grid-template-columns: 1fr; margin-top: 64px; }
+      .stat { padding: 32px 24px; }
+
+      .work-grid { column-count: 2; column-gap: 12px; }
+      .work-piece { margin-bottom: 12px; }
+      .lightbox { padding: 18px; }
+
+      .gallery {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+      .gallery-item { height: 280px; }
+      .gallery-item:first-child { grid-row: auto; height: 360px; }
+      .gallery-item.gallery-wide { height: 260px; }
+
+      .comic-grid { grid-template-columns: 1fr; gap: 56px; }
+      .comic-cover { max-width: 360px; margin: 0 auto; }
+
+      .press-row { flex-direction: column; align-items: flex-start; gap: 24px; }
+      .press-row:hover { padding-left: 8px; }
+      .press-arrow { display: none; }
+
+      .partners-grid { grid-template-columns: repeat(2, 1fr); gap: 28px 24px; }
+      .partners-grid > a { height: 64px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Crossroads Art Club</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">The Work</a></li>
+      <li><a href="#press">Press</a></li>
+      <li><a href="#comic">The Comic</a></li>
+      <li><a href="#support" class="nav-donate">Donate</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-bg">
+      <img src="hero-shoot-4-the-stars.jpg" alt="&ldquo;Shoot 4 the Stars&rdquo; &mdash; a collaborative drawing made in Art Club: a bridge, a thundercloud wearing a crown, a basket of fries holding a paintbrush, a satellite, a snail on a cloud">
+    </div>
+    <div class="hero-content">
+      <p class="hero-kicker hero-fade">Brownsville, Brooklyn &mdash; Est. 2023</p>
+      <h1 class="hero-fade">Crossroads<br><em>Art Club</em></h1>
+      <p class="hero-desc hero-fade">
+        A weekly art and music program for young people and their staff in pre-trial maximum security detention at the NYC ACS Crossroads Juvenile Center. Communal studio time with live music to change people's lives.
+      </p>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p class="eyebrow">About the Program</p>
+          <h2>Making things <em>together</em></h2>
+          <p>The Crossroads Art Club is a biweekly open studio for young people ages 12 to 21 held in pre-trial detention at the NYC Administration for Children's Services Crossroads Juvenile Center in Brownsville, Brooklyn.</p>
+          <p>Brothers Jacob and Max Cohen bring drawing materials, musical instruments, and open studio time into the facility every week. Jacob draws and plays a hand-built electric cello. Max works in visual arts. The sessions are non-prescriptive and voluntary. There is no fixed curriculum. Staff and administrators join alongside the youth.</p>
+          <p>The group is one of the only mixed-gender programs at the facility. Everyone is welcome. The work belongs to whoever makes it.</p>
+        </div>
+        <div class="about-aside reveal">
+          <div class="about-photo">
+            <img src="Lily Plane.jpg" alt="Artwork from the Crossroads Art Club">
+          </div>
+        </div>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat">
+          <div class="stat-num">2+</div>
+          <div class="stat-label">Years running</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">1,000+</div>
+          <div class="stat-label">Encounters with incarcerated youth</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">1&ndash;20</div>
+          <div class="stat-label">Youth each session</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <div class="quote-section">
+    <div class="wrap reveal">
+      <blockquote>Art Club changed my life.</blockquote>
+      <cite>Art Club participant, Crossroads Juvenile Center</cite>
+    </div>
+  </div>
+
+  <!-- THE WORK -->
+  <section id="work" class="work-section">
+    <div class="wrap">
+      <div class="work-head reveal">
+        <p class="eyebrow">The Work</p>
+        <h2>Made in <em>the room</em></h2>
+        <p>Drawings, paintings, poems and studies made by young people at Crossroads Juvenile Center during open studio. Nothing here was assigned. The work belongs to whoever made it, and is shown without names.</p>
+      </div>
+
+      <div class="work-grid reveal">
+        <figure class="work-piece" data-full="art/swirls.jpg" data-cap="Currents">
+          <img src="art/swirls.jpg" alt="Interlocking ribbons of colour, blue, red, green and white, winding across a yellow and black field" loading="lazy">
+          <figcaption>Currents</figcaption>
+        </figure>
+        <figure class="work-piece" data-full="art/hourglass.jpg" data-cap="Hourglass">
+          <img src="art/hourglass.jpg" alt="A tall painted hourglass framed by roses and vines, a sunset glowing in the lower chamber" loading="lazy">
+          <figcaption>Hourglass</figcaption>
+        </figure>
+        <figure class="work-piece" data-full="art/two-face.jpg" data-cap="Two Face">
+          <img src="art/two-face.jpg" alt="A painted portrait split down the middle, one half a young man, the other a green reptile with blue flames for hair" loading="lazy">
+          <figcaption>Two Face</figcaption>
+        </figure>
+        <figure class="work-piece" data-full="art/astronaut.jpg" data-cap="Astronaut">
+          <img src="art/astronaut.jpg" alt="An astronaut sitting on a glowing yellow planet in deep space, surrounded by moons, rockets and galaxies" loading="lazy">
+          <figcaption>Astronaut</figcaption>
+        </figure>
+        <figure class="work-piece" data-full="art/masks.jpg" data-cap="Masks">
+          <img src="art/masks.jpg" alt="A brick wall hung with grey theatre masks, each a different emotion, a figure in a green shirt facing them, with words like Excited, Tired and Annoyed" loading="lazy">
+          <figcaption>Masks</figcaption>
+        </figure>
+        <figure class="work-piece" data-full="art/star.jpg" data-cap="Star">
+          <img src="art/star.jpg" alt="A geometric star of overlapping triangles in pink, blue, green and orange, layered over a patterned black and white ground" loading="lazy">
+          <figcaption>Star</figcaption>
+        </figure>
+        <figure class="work-piece" data-full="art/grinch-attack.jpg" data-cap="Grinch Attack">
+          <img src="art/grinch-attack.jpg" alt="A green tentacled creature rising between city buildings under a blue sky" loading="lazy">
+          <figcaption>Grinch Attack</figcaption>
+        </figure>
+        <figure class="work-piece" data-full="art/flowers.jpg" data-cap="Flowers">
+          <img src="art/flowers.jpg" alt="Branches of round, multicoloured blossoms on a field of green brushstrokes" loading="lazy">
+          <figcaption>Flowers</figcaption>
+        </figure>
+        <figure class="work-piece" data-full="art/conscious-thoughts.jpg" data-cap="Conscious Thoughts">
+          <img src="art/conscious-thoughts.jpg" alt="A coloured pencil drawing of a figure in a yellow hoodie standing on a cloud, angels on one side and a red devil on the other" loading="lazy">
+          <figcaption>Conscious Thoughts</figcaption>
+        </figure>
+        <figure class="work-piece" data-full="art/beauty-pain.jpg" data-cap="Beauty &amp; Pain">
+          <img src="art/beauty-pain.jpg" alt="A red rose on a long stem, the words Beauty and Pain written around it, with a red heart" loading="lazy">
+          <figcaption>Beauty &amp; Pain</figcaption>
+        </figure>
+        <figure class="work-piece" data-full="art/robot.jpg" data-cap="The Robot">
+          <img src="art/robot.jpg" alt="A detailed red, white and black robot figure standing with arms out" loading="lazy">
+          <figcaption>The Robot</figcaption>
+        </figure>
+        <figure class="work-piece" data-full="art/candle.jpg" data-cap="Candle">
+          <img src="art/candle.jpg" alt="An ink drawing of a girl whose head melts like a candle, a flame burning on top" loading="lazy">
+          <figcaption>Candle</figcaption>
+        </figure>
+        <figure class="work-piece" data-full="art/mountains-1.jpg" data-cap="Mountains">
+          <img src="art/mountains-1.jpg" alt="A densely coloured pencil landscape of mountains, a bear holding a heart, bees, planets and a crowned character" loading="lazy">
+          <figcaption>Mountains</figcaption>
+        </figure>
+        <figure class="work-piece" data-full="art/faces.jpg" data-cap="Character studies">
+          <img src="art/faces.jpg" alt="A sheet of twelve numbered cartoon character heads, some coloured in: goblins, skulls and masked faces" loading="lazy">
+          <figcaption>Character studies</figcaption>
+        </figure>
+        <figure class="work-piece" data-full="art/poem-america.jpg" data-cap="Untitled poem">
+          <img src="art/poem-america.jpg" alt="A handwritten poem beginning: They have trust in god all over America. But all I see is a bunch of deceitful angels" loading="lazy">
+          <figcaption>Untitled poem</figcaption>
+        </figure>
+        <figure class="work-piece" data-full="art/no-more.jpg" data-cap="No More">
+          <img src="art/no-more.jpg" alt="An anti-violence design: a pistol whose barrel bursts into flames, leaves and a pink flower, with the words No More" loading="lazy">
+          <figcaption>No More</figcaption>
+        </figure>
+        <figure class="work-piece" data-full="art/hooded-figure.jpg" data-cap="Hooded figure">
+          <img src="art/hooded-figure.jpg" alt="A pencil drawing of a crouching figure in a hoodie and cap, holding a rose" loading="lazy">
+          <figcaption>Hooded figure</figcaption>
+        </figure>
+        <figure class="work-piece" data-full="art/paper-plane.jpg" data-cap="Paper plane">
+          <img src="art/paper-plane.jpg" alt="A pencil drawing of a paper airplane casting the shadow of a real plane" loading="lazy">
+          <figcaption>Paper plane</figcaption>
+        </figure>
+        <figure class="work-piece" data-full="art/f-love.jpg" data-cap="F*** Love">
+          <img src="art/f-love.jpg" alt="Large block letters reading F*** LOVE, painted in red and peach over a blue-grey wash with small clouds" loading="lazy">
+          <figcaption>F*** Love</figcaption>
+        </figure>
+      </div>
+
+      <p class="work-note">No photography of young people is permitted inside the facility. The work is how the room becomes visible.</p>
+    </div>
+  </section>
+
+  <!-- COMIC -->
+  <section id="comic" class="comic-section">
+    <div class="wrap">
+      <div class="comic-grid">
+        <div class="comic-cover reveal">
+          <img src="ArtClubDrOctoComicCoverWeb.jpeg" alt="Cover of Dr. Octo &amp; the Fate of the Universe">
+        </div>
+        <div class="comic-copy reveal">
+          <p class="eyebrow">Recent Work</p>
+          <h2>Dr. Octo &amp; the <em>Fate of the Universe</em></h2>
+          <p>In 2025, Art Club published its first comic book, created by the young people in the program and the building staff that work with them. The comic grew out of collaborative drawing sessions at Crossroads and became a document of imaginations at work inside a place that it is not expected.</p>
+          <p>The book was exhibited at the Church of the Incarnation and at Art on the Ave in New York City, and at the Center for Art and Advocacy in the summer of 2026.</p>
+          <p class="comic-note">Available on request &mdash; $10 suggested donation per copy</p>
+          <p class="comic-read"><a href="dr-octo-and-the-fate-of-the-universe.pdf" target="_blank" rel="noopener" class="donate-btn">Read the comic online (PDF)</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="wrap">
+      <div class="gallery reveal">
+        <div class="gallery-item">
+          <img src="Crossroads Art Club - Opening Group Photo.jpg" alt="Opening group photo at the Crossroads Art Club exhibition">
+        </div>
+        <div class="gallery-item">
+          <img src="Art Club Jamal.jpg" alt="Artwork made in Art Club">
+        </div>
+        <div class="gallery-item">
+          <img src="Anton Kern Gallery - installation.jpg" alt="A long paper banner made at Crossroads Juvenile Center, hung at Anton Kern Gallery on East 55th Street in Manhattan, with visitors at the opening">
+        </div>
+        <div class="gallery-item">
+          <img src="Anton Kern Gallery - banner detail.jpg" alt="Detail of the banner at Anton Kern Gallery: portraits, flowers, a sun and the words love, courage and smile in paint and marker">
+        </div>
+        <div class="gallery-item gallery-wide">
+          <img src="Mayors Office Visit - Center for Art and Advocacy.jpg" alt="Max and Jacob Cohen talking with a delegation from the New York City Mayor's Office at the Center for Art and Advocacy, in front of work made at Crossroads Juvenile Center">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESS -->
+  <section id="press">
+    <div class="wrap">
+      <p class="eyebrow reveal">Press</p>
+      <h2 class="reveal">In the <em>news</em></h2>
+      <div class="press-list reveal">
+        <a href="https://hellgatenyc.com/crossroads-art-club-show/" target="_blank" rel="noopener noreferrer" class="press-row">
+          <div class="press-logo-frame">
+            <img src="Hellgate Logo.svg" alt="Hellgate NYC">
+          </div>
+          <div class="press-row-text">
+            <p class="press-pub">Hellgate NYC</p>
+            <p class="press-headline">Inside the Crossroads Art Club Show</p>
+          </div>
+          <span class="press-arrow">&rarr;</span>
+        </a>
+        <a href="https://epicenter-nyc.com/max-and-jacob-cohen-crossroads-art-club/" target="_blank" rel="noopener noreferrer" class="press-row">
+          <div class="press-logo-frame">
+            <img src="EpicenterNYC logo.webp" alt="Epicenter NYC">
+          </div>
+          <div class="press-row-text">
+            <p class="press-pub">Epicenter NYC</p>
+            <p class="press-headline">Max and Jacob Cohen: Crossroads Art Club</p>
+          </div>
+          <span class="press-arrow">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPORT -->
+  <section id="support" class="support-section">
+    <div class="wrap reveal">
+      <p class="eyebrow">Support the Work</p>
+      <h2>Keep the studio <em>open</em></h2>
+      <div class="support-copy">
+        <p>Art Club runs on art supplies, instruments, and the time of two people who believe this work matters. Your support goes directly toward materials for the youth and sustaining the program week after week.</p>
+        <p>Crossroads Art Club is fiscally sponsored by Oyate Group, a 501(c)(3) nonprofit based in the Bronx.</p>
+      </div>
+      <a href="https://venmo.com/u/crossroadsartclub" target="_blank" rel="noopener noreferrer" class="donate-btn">Donate via Venmo</a>
+      <p class="donate-note">@crossroadsartclub &bull; All donations go directly to the program</p>
+      <p class="donate-note">For larger tax deductible gifts contact us at <span class="email" data-u="znk" data-d="pebffebnqfneg.pyho">max [at] crossroadsart [dot] club</span></p>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section id="partners" class="partners-section">
+    <div class="wrap reveal">
+      <p class="eyebrow" style="text-align: center;">Partners &amp; Sponsors</p>
+      <div class="partners-grid">
+        <a href="https://www.nyc.gov/site/acs/justice/juvenile-justice.page" target="_blank" rel="noopener noreferrer"><img src="CAC - NYC ACS.png" alt="NYC ACS" class="partner-logo"></a>
+        <a href="https://halloranphilanthropies.org/" target="_blank" rel="noopener noreferrer"><img src="CAC Halloran.png" alt="Halloran Philanthropies" class="partner-logo"></a>
+        <a href="https://thenytrust.org/" target="_blank" rel="noopener noreferrer"><img src="CAC NYCT.png" alt="The New York Community Trust" class="partner-logo partner-logo-invert"></a>
+        <a href="https://nycconnect.org/about" target="_blank" rel="noopener noreferrer"><img src="CAC NYC CONNECT.png" alt="NYC Connect" class="partner-logo"></a>
+        <a href="https://oyategroup.org/" target="_blank" rel="noopener noreferrer"><img src="oyate-group-large-logo.png" alt="Oyate Group" class="partner-logo"></a>
+        <a href="https://overbrook.org/" target="_blank" rel="noopener noreferrer"><img src="Overbrook.png" alt="The Overbrook Foundation" class="partner-logo logo-boxed"></a>
+        <a href="https://citizensnyc.org/" target="_blank" rel="noopener noreferrer"><img src="Citizens Logo.png" alt="Citizens Committee for New York City" class="partner-logo logo-boxed"></a>
+        <a href="https://nycaieroundtable.org/" target="_blank" rel="noopener noreferrer"><img src="IMG_4542.jpeg" alt="NYC Arts in Education Roundtable" class="partner-logo logo-boxed"></a>
+        <a href="https://churchoftheincarnation.org" target="_blank" rel="noopener noreferrer"><img src="IMG_4553.png" alt="Church of the Incarnation" class="partner-logo logo-wordmark"></a>
+        <a href="https://www.artontheavenyc.com" target="_blank" rel="noopener noreferrer"><img src="IMG_4544.png" alt="Art On The Ave" class="partner-logo logo-badge"></a>
+        <a href="https://www.artisticnoise.org" target="_blank" rel="noopener noreferrer"><img src="IMG_4551.png" alt="Artistic Noise" class="partner-logo"></a>
+        <a href="https://www.materialsforthearts.org" target="_blank" rel="noopener noreferrer"><img src="IMG_4552.png" alt="Materials for the Arts" class="partner-logo"></a>
+        <a href="https://centerforartandadvocacy.org" target="_blank" rel="noopener noreferrer"><img src="Center for Art and Advocacy.jpeg" alt="Center for Art and Advocacy" class="partner-logo logo-boxed"></a>
+        <a href="https://www.bklyncombine.com" target="_blank" rel="noopener noreferrer"><img src="The Brooklyn Combine.jpeg" alt="The Brooklyn Combine" class="partner-logo logo-boxed"></a>
+        <a href="https://actionnetwork.org/groups/anne-feeney-hellraiser-fund" target="_blank" rel="noopener noreferrer"><img src="Anne Feeney Hellraiser Fund.jpeg" alt="Anne Feeney Hellraiser Fund" class="partner-logo partner-logo-wide"></a>
+        <a href="https://www.antonkerngallery.com/" target="_blank" rel="noopener noreferrer"><img src="Anton Kern Gallery.png" alt="Anton Kern Gallery" class="partner-logo logo-wordmark"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <p class="footer-name">Crossroads <em>Art Club</em></p>
+      <div class="footer-rule"></div>
+      <p class="footer-info">
+        Crossroads Juvenile Center &mdash; Brownsville, Brooklyn, NY<br>
+        <span class="email" data-u="znk" data-d="pebffebnqfneg.pyho">max [at] crossroadsart [dot] club</span> &bull; <a href="http://crossroadsart.club">crossroadsart.club</a><br>
+        Fiscally sponsored by Oyate Group &bull; EIN 82-3644288
+      </p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img src="" alt="">
+    <p class="lightbox-cap"></p>
+  </div>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Address is stored ROT13-encoded and split so scrapers reading the
+    // markup never see a usable address; real visitors get a live mailto.
+    const rot13 = (s) => s.replace(/[a-z]/g, (c) =>
+      String.fromCharCode((c.charCodeAt(0) - 97 + 13) % 26 + 97));
+
+    // Click any piece to see it full size. Escape or a click anywhere closes it.
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = lightbox.querySelector('img');
+    const lightboxCap = lightbox.querySelector('.lightbox-cap');
+
+    document.querySelectorAll('.work-piece').forEach((piece) => {
+      piece.addEventListener('click', () => {
+        lightboxImg.src = piece.dataset.full;
+        lightboxImg.alt = piece.querySelector('img').alt;
+        lightboxCap.textContent = piece.dataset.cap;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    const closeLightbox = () => {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    };
+
+    lightbox.addEventListener('click', closeLightbox);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+
+    document.querySelectorAll('.email').forEach((el) => {
+      const address = rot13(el.dataset.u) + String.fromCharCode(64) + rot13(el.dataset.d);
+      const link = document.createElement('a');
+      link.href = String.fromCharCode(109, 97, 105, 108, 116, 111, 58) + address;
+      link.textContent = address;
+      if (el.getAttribute('style')) link.setAttribute('style', el.getAttribute('style'));
+      el.replaceWith(link);
+    });
+  </script>
+
+</body>
+</html>
